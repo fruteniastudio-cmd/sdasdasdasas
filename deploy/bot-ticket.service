@@ -1,0 +1,30 @@
+[Unit]
+Description=Bot ticket - central de atendimento Discord
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=bot-ticket
+Group=bot-ticket
+WorkingDirectory=/opt/bot-ticket
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=192
+ExecStart=/usr/bin/node --env-file=/opt/bot-ticket/.env /opt/bot-ticket/src/index.js
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+MemoryMax=384M
+CPUQuota=50%
+TasksMax=64
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/bot-ticket/data /opt/bot-ticket/backups
+
+[Install]
+WantedBy=multi-user.target

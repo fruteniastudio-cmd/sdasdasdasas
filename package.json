@@ -1,0 +1,23 @@
+{
+  "name": "bot-ticket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atendimento privado no Discord com base de conhecimento e IA opcional.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.17.0 <25"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "check": "node scripts/check.js",
+    "commands:register": "node --env-file-if-exists=.env scripts/register.js",
+    "emojis:upload": "node --env-file-if-exists=.env scripts/emojis.js",
+    "invite": "node --env-file-if-exists=.env scripts/invite.js",
+    "backup": "node --env-file-if-exists=.env scripts/backup.js"
+  },
+  "dependencies": {
+    "discord.js": "14.28.1"
+  }
+}

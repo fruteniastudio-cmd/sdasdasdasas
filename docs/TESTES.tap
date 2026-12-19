@@ -1,0 +1,454 @@
+TAP version 13
+# Subtest: retrieval normalizes Portuguese accents and bounds context
+ok 1 - retrieval normalizes Portuguese accents and bounds context
+  ---
+  duration_ms: 1.8743
+  type: 'test'
+  ...
+# Subtest: AI returns exact official text, sends only question and bounded articles, disables storage
+ok 2 - AI returns exact official text, sends only question and bounded articles, disables storage
+  ---
+  duration_ms: 4.6336
+  type: 'test'
+  ...
+# Subtest: no matching knowledge makes zero external requests and uses no quota
+ok 3 - no matching knowledge makes zero external requests and uses no quota
+  ---
+  duration_ms: 1.9571
+  type: 'test'
+  ...
+# Subtest: AI rejects unknown source
+ok 4 - AI rejects unknown source
+  ---
+  duration_ms: 1.4163
+  type: 'test'
+  ...
+# Subtest: AI rejects source from wrong tenant
+ok 5 - AI rejects source from wrong tenant
+  ---
+  duration_ms: 1.6089
+  type: 'test'
+  ...
+# Subtest: AI rejects handoff
+ok 6 - AI rejects handoff
+  ---
+  duration_ms: 1.5671
+  type: 'test'
+  ...
+# Subtest: AI rejects invalid action
+ok 7 - AI rejects invalid action
+  ---
+  duration_ms: 1.3154
+  type: 'test'
+  ...
+# Subtest: provider HTTP 429 has a safe fallback
+ok 8 - provider HTTP 429 has a safe fallback
+  ---
+  duration_ms: 1.3498
+  type: 'test'
+  ...
+# Subtest: provider network timeout has a safe fallback
+ok 9 - provider network timeout has a safe fallback
+  ---
+  duration_ms: 1.5012
+  type: 'test'
+  ...
+# Subtest: provider invalid JSON has a safe fallback
+ok 10 - provider invalid JSON has a safe fallback
+  ---
+  duration_ms: 1.5176
+  type: 'test'
+  ...
+# Subtest: provider truncated output has a safe fallback
+ok 11 - provider truncated output has a safe fallback
+  ---
+  duration_ms: 1.4157
+  type: 'test'
+  ...
+# Subtest: provider refusal has a safe fallback
+ok 12 - provider refusal has a safe fallback
+  ---
+  duration_ms: 1.298
+  type: 'test'
+  ...
+# Subtest: both global and guild AI switches are enforced
+ok 13 - both global and guild AI switches are enforced
+  ---
+  duration_ms: 1.6751
+  type: 'test'
+  ...
+# Subtest: AI concurrency is bounded without queuing extra paid requests
+ok 14 - AI concurrency is bounded without queuing extra paid requests
+  ---
+  duration_ms: 1.5492
+  type: 'test'
+  ...
+# Subtest: knowledge revoked during an in-flight request is not displayed
+ok 15 - knowledge revoked during an in-flight request is not displayed
+  ---
+  duration_ms: 1.4268
+  type: 'test'
+  ...
+# Subtest: settings updates preserve panel and AI preference
+ok 16 - settings updates preserve panel and AI preference
+  ---
+  duration_ms: 3.8006
+  type: 'test'
+  ...
+# Subtest: only one active ticket per person and guild, including creating and closing
+ok 17 - only one active ticket per person and guild, including creating and closing
+  ---
+  duration_ms: 3.5794
+  type: 'test'
+  ...
+# Subtest: cooldown survives closed tickets and failed reservations
+ok 18 - cooldown survives closed tickets and failed reservations
+  ---
+  duration_ms: 2.362
+  type: 'test'
+  ...
+# Subtest: guild capacity is enforced transactionally
+ok 19 - guild capacity is enforced transactionally
+  ---
+  duration_ms: 12.7627
+  type: 'test'
+  ...
+# Subtest: claim uses atomic compare-and-set
+ok 20 - claim uses atomic compare-and-set
+  ---
+  duration_ms: 1.9677
+  type: 'test'
+  ...
+# Subtest: closed ticket clears issue content and preserves minimal closure metadata
+ok 21 - closed ticket clears issue content and preserves minimal closure metadata
+  ---
+  duration_ms: 2.1094
+  type: 'test'
+  ...
+# Subtest: knowledge operations are isolated by guild
+ok 22 - knowledge operations are isolated by guild
+  ---
+  duration_ms: 1.6519
+  type: 'test'
+  ...
+# Subtest: knowledge has a bounded size
+ok 23 - knowledge has a bounded size
+  ---
+  duration_ms: 15.7115
+  type: 'test'
+  ...
+# Subtest: AI quota persists by UTC day and never increments after rejection
+ok 24 - AI quota persists by UTC day and never increments after rejection
+  ---
+  duration_ms: 3.3201
+  type: 'test'
+  ...
+# Subtest: pruning preserves Discord archives and cascades only deleted/failed records
+ok 25 - pruning preserves Discord archives and cascades only deleted/failed records
+  ---
+  duration_ms: 3.1327
+  type: 'test'
+  ...
+# Subtest: failed transaction rolls back all changes
+ok 26 - failed transaction rolls back all changes
+  ---
+  duration_ms: 1.0941
+  type: 'test'
+  ...
+# Subtest: SQLite settings and pending recovery survive real file reopen
+ok 27 - SQLite settings and pending recovery survive real file reopen
+  ---
+  duration_ms: 36.9641
+  type: 'test'
+  ...
+# Subtest: admin slash commands enforce runtime permissions even if Discord configuration changes
+ok 28 - admin slash commands enforce runtime permissions even if Discord configuration changes
+  ---
+  duration_ms: 8.4912
+  type: 'test'
+  ...
+# Subtest: unauthorized button cannot claim a ticket
+ok 29 - unauthorized button cannot claim a ticket
+  ---
+  duration_ms: 2.4489
+  type: 'test'
+  ...
+# Subtest: staff button claims a ticket and edits deferred response without ephemeral mutation
+ok 30 - staff button claims a ticket and edits deferred response without ephemeral mutation
+  ---
+  duration_ms: 1.7504
+  type: 'test'
+  ...
+# Subtest: buttons cannot operate on a ticket from another channel
+ok 31 - buttons cannot operate on a ticket from another channel
+  ---
+  duration_ms: 1.6193
+  type: 'test'
+  ...
+# Subtest: added participants cannot close the owner ticket
+ok 32 - added participants cannot close the owner ticket
+  ---
+  duration_ms: 1.8643
+  type: 'test'
+  ...
+# Subtest: stale panel selection cannot create tickets
+ok 33 - stale panel selection cannot create tickets
+  ---
+  duration_ms: 1.1542
+  type: 'test'
+  ...
+# Subtest: current panel selection opens a real modal
+ok 34 - current panel selection opens a real modal
+  ---
+  duration_ms: 1.239
+  type: 'test'
+  ...
+# Subtest: forged or invalid open form values cannot create channels
+ok 35 - forged or invalid open form values cannot create channels
+  ---
+  duration_ms: 1.7846
+  type: 'test'
+  ...
+# Subtest: valid open form creates a ticket and returns private channel link
+ok 36 - valid open form creates a ticket and returns private channel link
+  ---
+  duration_ms: 1.3918
+  type: 'test'
+  ...
+# Subtest: delete confirmation mismatch is rejected before deleting
+ok 37 - delete confirmation mismatch is rejected before deleting
+  ---
+  duration_ms: 1.9986
+  type: 'test'
+  ...
+# Subtest: admin-only knowledge modals re-check permissions on submission
+ok 38 - admin-only knowledge modals re-check permissions on submission
+  ---
+  duration_ms: 1.0694
+  type: 'test'
+  ...
+# Subtest: AI response stays private and offers an authorized human request
+ok 39 - AI response stays private and offers an authorized human request
+  ---
+  duration_ms: 1.6791
+  type: 'test'
+  ...
+# Subtest: paginated knowledge stays within Discord text limits at maximum title size
+ok 40 - paginated knowledge stays within Discord text limits at maximum title size
+  ---
+  duration_ms: 15.9085
+  type: 'test'
+  ...
+# Subtest: backup CLI creates a readable, consistent SQLite snapshot
+ok 41 - backup CLI creates a readable, consistent SQLite snapshot
+  ---
+  duration_ms: 125.9879
+  type: 'test'
+  ...
+# Subtest: startup without credentials exits cleanly before opening a database
+ok 42 - startup without credentials exits cleanly before opening a database
+  ---
+  duration_ms: 626.3226
+  type: 'test'
+  ...
+# Subtest: member and admin permissions are checked independently
+ok 43 - member and admin permissions are checked independently
+  ---
+  duration_ms: 4.0503
+  type: 'test'
+  ...
+# Subtest: access rejects another guild, another channel, outsiders and stale buttons
+ok 44 - access rejects another guild, another channel, outsiders and stale buttons
+  ---
+  duration_ms: 2.5614
+  type: 'test'
+  ...
+# Subtest: channel overwrites hide from everyone and grant only required identities
+ok 45 - channel overwrites hide from everyone and grant only required identities
+  ---
+  duration_ms: 0.469
+  type: 'test'
+  ...
+# Subtest: invalid environment fails early without exposing provided secrets
+ok 46 - invalid environment fails early without exposing provided secrets
+  ---
+  duration_ms: 0.6727
+  type: 'test'
+  ...
+# Subtest: logger drops tokens, prompts, response bodies and raw error objects
+ok 47 - logger drops tokens, prompts, response bodies and raw error objects
+  ---
+  duration_ms: 1.2681
+  type: 'test'
+  ...
+# Subtest: locks serialize the same ticket and release after failure
+ok 48 - locks serialize the same ticket and release after failure
+  ---
+  duration_ms: 0.9821
+  type: 'test'
+  ...
+# Subtest: rate limit rejects bursts and expires without an unbounded history
+ok 49 - rate limit rejects bursts and expires without an unbounded history
+  ---
+  duration_ms: 0.3102
+  type: 'test'
+  ...
+# Subtest: open creates a private channel with durable control and no message-content intent
+ok 50 - open creates a private channel with durable control and no message-content intent
+  ---
+  duration_ms: 6.2779
+  type: 'test'
+  ...
+# Subtest: parallel opens create only one channel
+ok 51 - parallel opens create only one channel
+  ---
+  duration_ms: 1.9509
+  type: 'test'
+  ...
+# Subtest: channel creation failure releases the active reservation
+ok 52 - channel creation failure releases the active reservation
+  ---
+  duration_ms: 1.9332
+  type: 'test'
+  ...
+# Subtest: uncertain network result preserves reservation and recovers a channel created remotely
+ok 53 - uncertain network result preserves reservation and recovers a channel created remotely
+  ---
+  duration_ms: 2.3446
+  type: 'test'
+  ...
+# Subtest: configuration cannot change team while private channels still exist
+ok 54 - configuration cannot change team while private channels still exist
+  ---
+  duration_ms: 2.3797
+  type: 'test'
+  ...
+# Subtest: missing control message does not destroy an otherwise valid ticket
+ok 55 - missing control message does not destroy an otherwise valid ticket
+  ---
+  duration_ms: 1.7318
+  type: 'test'
+  ...
+# Subtest: full Discord categories fail before reserving a ticket
+ok 56 - full Discord categories fail before reserving a ticket
+  ---
+  duration_ms: 1.194
+  type: 'test'
+  ...
+# Subtest: two staff members cannot claim the same ticket
+ok 57 - two staff members cannot claim the same ticket
+  ---
+  duration_ms: 2.0522
+  type: 'test'
+  ...
+# Subtest: requesting a human is idempotent after success and retryable after send failure
+ok 58 - requesting a human is idempotent after success and retryable after send failure
+  ---
+  duration_ms: 2.3945
+  type: 'test'
+  ...
+# Subtest: close locks channel, logs once and preserves history
+ok 59 - close locks channel, logs once and preserves history
+  ---
+  duration_ms: 2.9773
+  type: 'test'
+  ...
+# Subtest: network failure during close remains pending and recovers after restart
+ok 60 - network failure during close remains pending and recovers after restart
+  ---
+  duration_ms: 2.1992
+  type: 'test'
+  ...
+# Subtest: archive logging is not duplicated after local message persistence
+ok 61 - archive logging is not duplicated after local message persistence
+  ---
+  duration_ms: 1.5673
+  type: 'test'
+  ...
+# Subtest: closing works after the original category is deleted and when archive is unavailable
+ok 62 - closing works after the original category is deleted and when archive is unavailable
+  ---
+  duration_ms: 1.8122
+  type: 'test'
+  ...
+# Subtest: recovery locates orphaned channels by durable topic marker
+ok 63 - recovery locates orphaned channels by durable topic marker
+  ---
+  duration_ms: 1.5445
+  type: 'test'
+  ...
+# Subtest: recovery releases reservations when no channel was created
+ok 64 - recovery releases reservations when no channel was created
+  ---
+  duration_ms: 1.276
+  type: 'test'
+  ...
+# Subtest: an active request and recovery share the same lock
+ok 65 - an active request and recovery share the same lock
+  ---
+  duration_ms: 1.7685
+  type: 'test'
+  ...
+# Subtest: startup reconciliation repairs access and controls from persisted participants
+ok 66 - startup reconciliation repairs access and controls from persisted participants
+  ---
+  duration_ms: 1.9273
+  type: 'test'
+  ...
+# Subtest: external channel deletion reconciles the active reservation
+ok 67 - external channel deletion reconciles the active reservation
+  ---
+  duration_ms: 1.4796
+  type: 'test'
+  ...
+# Subtest: delete requires a closed logged ticket
+ok 68 - delete requires a closed logged ticket
+  ---
+  duration_ms: 2.1038
+  type: 'test'
+  ...
+# Subtest: participant changes enforce membership, bot protection and DB synchronization
+ok 69 - participant changes enforce membership, bot protection and DB synchronization
+  ---
+  duration_ms: 2.8903
+  type: 'test'
+  ...
+# Subtest: re-publishing panel edits the existing message
+ok 70 - re-publishing panel edits the existing message
+  ---
+  duration_ms: 1.5583
+  type: 'test'
+  ...
+# Subtest: actual Discord builders validate all Components V2 message layouts
+ok 71 - actual Discord builders validate all Components V2 message layouts
+  ---
+  duration_ms: 3.6781
+  type: 'test'
+  ...
+# Subtest: actual Discord builders validate all modal fields
+ok 72 - actual Discord builders validate all modal fields
+  ---
+  duration_ms: 2.8316
+  type: 'test'
+  ...
+# Subtest: user-provided Markdown and mentions are escaped
+ok 73 - user-provided Markdown and mentions are escaped
+  ---
+  duration_ms: 0.2291
+  type: 'test'
+  ...
+# Subtest: commands are guild-only and admin command has default permissions
+ok 74 - commands are guild-only and admin command has default permissions
+  ---
+  duration_ms: 1.0791
+  type: 'test'
+  ...
+1..74
+# tests 74
+# suites 0
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5564.1857
