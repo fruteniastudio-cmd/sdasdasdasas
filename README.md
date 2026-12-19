@@ -138,4 +138,6 @@ npm run backup
 
 O backup é salvo em `backups/` usando a API de backup do SQLite, inclusive com o bot ativo. Copie backups para armazenamento privado e mantenha uma política de rotação. Para restauração e hospedagem, consulte [HOSPEDAGEM.md](docs/HOSPEDAGEM.md).
 
+Para hospedar no Render, siga [COMECE-PELO-RENDER.md](COMECE-PELO-RENDER.md): o comando `npm run start:render` prepara e inicia o bot, e `.env.render.example` contém as variáveis para importar pelo painel. A [configuração detalhada](docs/RENDER.md) explica o worker e o disco persistente. O arquivo `render.yaml` também permite criar o serviço por Blueprint.
+
 Veja também [a arquitetura](docs/ARQUITETURA.md) e [o relatório de validação](docs/VALIDACAO.md). A validação local não substitui a homologação no seu servidor real. Credenciais não são distribuídas com o projeto.

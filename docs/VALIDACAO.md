@@ -6,8 +6,8 @@ Ambiente local: Windows, Node.js v24.24.0 e discord.js 14.28.1. As dependências
 
 | Verificação | Resultado |
 | --- | --- |
-| Análise sintática dos 25 arquivos JavaScript | Aprovada |
-| Suíte automatizada com `node:test` | 74 testes aprovados, zero falhas e zero ignorados |
+| Análise sintática dos 27 arquivos JavaScript | Aprovada |
+| Suíte automatizada com `node:test` | 81 testes aprovados, zero falhas e zero ignorados |
 | Builders reais do discord.js para componentes V2 e modais | Layouts serializados e validados localmente |
 | Comandos slash | Serialização, escopo de servidor e permissões padrão verificados |
 | SQLite em arquivo real | Persistência após reabertura verificada |
@@ -16,6 +16,8 @@ Ambiente local: Windows, Node.js v24.24.0 e discord.js 14.28.1. As dependências
 | `npm audit --omit=dev` | Zero vulnerabilidades conhecidas no momento da consulta |
 | Imagem base oficial do Dockerfile | Tag `24.24.0-bookworm-slim` confirmada no registro |
 | Ícone PNG | Inspeção visual de asset gerado a partir de SVG original |
+| Inicialização específica do Render | Ordem das etapas, preservação de configuração, cancelamento e bloqueio após falhas verificados |
+| Armazenamento do Render | Diretórios persistentes preparados em arquivos reais; backup usa o diretório configurado |
 
 A saída completa da última suíte está em [TESTES.tap](TESTES.tap).
 
@@ -30,6 +32,7 @@ A saída completa da última suíte está em [TESTES.tap](TESTES.tap).
 - Cotas da IA por pessoa, servidor e dia UTC; concorrência limitada; nenhuma requisição sem fonte candidata.
 - Recusa, JSON inválido, timeout, HTTP 429, resposta incompleta, fonte inválida e conhecimento revogado durante a consulta.
 - Logs sem campos de segredos, escape de Markdown, bloqueio de menções automáticas e negação de criação de threads.
+- Bootstrap do Render com validação de credenciais antes de chamadas externas, preparo idempotente dos diretórios e configuração de emojis preservada após reinicialização.
 
 As chamadas externas são substituídas por doubles de teste determinísticos. SQLite, serialização dos builders e o CLI de backup são exercitados de verdade.
 
@@ -38,6 +41,8 @@ As chamadas externas são substituídas por doubles de teste determinísticos. S
 Não foram executados login no Discord, registro de comandos, upload de emojis, criação de canais reais ou requisições pagas à OpenAI, pois não há token ou chave configurados. A suíte não mede a qualidade de interpretação de um modelo real.
 
 Docker não está instalado neste ambiente. O Dockerfile, Compose e a unidade systemd foram fornecidos e revisados, mas não tiveram execução de container ou serviço Linux aqui.
+
+O pacote específico do Render inclui `render.yaml`, `.node-version`, `.env.render.example` e `npm run start:render`. Nenhum serviço foi criado no Render nesta sessão; o deploy e as permissões do disco precisam ser confirmados na conta de hospedagem.
 
 Antes de abrir a central aos clientes, faça a homologação no seu servidor:
 

@@ -37,7 +37,7 @@ flowchart TD
 | `src/ui.js` | Cartões, rótulos e uso centralizado de emojis |
 | `src/locks.js` | Serialização por ticket e limite de interações em memória |
 | `src/logger.js` | Logs JSON com campos permitidos e sem conteúdo de atendimento |
-| `scripts/` | Registro de comandos, convite, envio de ícones, backup e análise sintática |
+| `scripts/` | Inicialização para Render, registro de comandos, convite, envio de ícones, backup e análise sintática |
 
 ## Persistência e concorrência
 

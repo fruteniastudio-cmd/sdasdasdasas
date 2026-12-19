@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { loadConfig } from '../src/config.js';
 
 const config = loadConfig(process.env, { credentials: false });
-const folder = resolve('backups');
+const folder = config.backupDirectory;
 let db;
 try {
   await mkdir(folder, { recursive: true });

@@ -1,0 +1,50 @@
+# Blueprint opcional: use na raiz do repositório que contém package.json.
+# O worker e o disco persistente são recursos pagos no Render.
+services:
+  - type: worker
+    name: bot-ticket
+    runtime: node
+    plan: 0.5c-512mb
+    region: virginia
+    numInstances: 1
+    buildCommand: npm ci --omit=dev --ignore-scripts
+    startCommand: npm run start:render
+    disk:
+      name: bot-ticket-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: NODE_ENV
+        value: production
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/bot-ticket.sqlite
+      - key: EMOJIS_PATH
+        value: /var/data/config/emojis.json
+      - key: BACKUP_DIRECTORY
+        value: /var/data/backups
+      - key: AI_ENABLED
+        value: 'false'
+      - key: OPENAI_MODEL
+        value: gpt-6-luna
+      - key: AI_DAILY_GUILD_LIMIT
+        value: '100'
+      - key: AI_DAILY_USER_LIMIT
+        value: '10'
+      - key: AI_CONCURRENCY
+        value: '2'
+      - key: AI_TIMEOUT_MS
+        value: '20000'
+      - key: TICKET_COOLDOWN_SECONDS
+        value: '60'
+      - key: RETENTION_DAYS
+        value: '90'
+      - key: LOG_LEVEL
+        value: info

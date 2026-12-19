@@ -1,5 +1,12 @@
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { UserError } from './errors.js';
+
+export function resolveEmojisPath(env = process.env) {
+  return env.EMOJIS_PATH
+    ? resolve(env.EMOJIS_PATH)
+    : fileURLToPath(new URL('../config/emojis.json', import.meta.url));
+}
 
 export const snowflake = (value) => typeof value === 'string' && /^[1-9]\d{16,19}$/.test(value);
 
@@ -29,6 +36,8 @@ export function loadConfig(env = process.env, { credentials = true } = {}) {
     clientId: env.DISCORD_CLIENT_ID,
     guildId: env.DISCORD_GUILD_ID || null,
     databasePath: resolve(env.DATABASE_PATH || './data/bot-ticket.sqlite'),
+    emojisPath: resolveEmojisPath(env),
+    backupDirectory: resolve(env.BACKUP_DIRECTORY || './backups'),
     aiEnabled,
     apiKey: env.OPENAI_API_KEY,
     model: env.OPENAI_MODEL || 'gpt-6-luna',

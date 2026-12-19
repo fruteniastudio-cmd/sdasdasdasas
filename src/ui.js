@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { snowflake } from './config.js';
+import { resolveEmojisPath, snowflake } from './config.js';
 
 export const COLORS = Object.freeze({
   brand: 0x8b9cf8,
@@ -19,7 +19,7 @@ export const KINDS = Object.freeze({
 const KEYS = ['ticket', 'support', 'spark', 'lock', 'check', 'arrow'];
 let emojis = {};
 
-export function loadEmojis(path = new URL('../config/emojis.json', import.meta.url)) {
+export function loadEmojis(path = resolveEmojisPath()) {
   const values = JSON.parse(readFileSync(path, 'utf8'));
   for (const key of KEYS) {
     if (values[key] !== null && values[key] !== undefined && !snowflake(values[key]))
